@@ -1,59 +1,166 @@
-# ProductsSalesSystemFrontend
+# 🛒 Sistema de Gestión de Productos y Ventas - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+Aplicación web moderna construida con Angular 19 y Angular Material para la gestión de productos, ventas y clientes.
 
-## Development server
+## ✨ Características
 
-To start a local development server, run:
+- 🔐 **Sistema de autenticación** con JWT
+- 🎨 **Angular Material** UI moderna y responsive
+- 📱 **Diseño responsive** optimizado para móvil, tablet y desktop
+- 🛡️ **Rutas protegidas** con guards
+- 🔄 **Interceptor HTTP** para manejo automático de tokens
+- 💾 **Persistencia de sesión** con localStorage
+- 📊 **Dashboard** interactivo con estadísticas
+- 🎯 **TypeScript** con tipado estricto
 
-```bash
-ng serve
-```
+## 🚀 Inicio Rápido
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Prerequisitos
 
-## Code scaffolding
+- Node.js 18 o superior
+- npm 9 o superior
+- Backend corriendo en `https://localhost:7149`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Instalación
 
 ```bash
-ng build
+# Clonar el repositorio
+git clone <repository-url>
+
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La aplicación estará disponible en `http://localhost:4200/`
 
-## Running unit tests
+### Credenciales de Prueba
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- **Email**: `admin1@example.com`
+- **Password**: `Admin123!`
+
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── login/              # Componente de inicio de sesión
+│   │   └── dashboard/          # Panel principal con navegación
+│   ├── guards/
+│   │   └── auth.guard.ts       # Guard para proteger rutas
+│   ├── interceptors/
+│   │   └── auth.interceptor.ts # Interceptor para tokens JWT
+│   ├── services/
+│   │   └── auth.service.ts     # Servicio de autenticación
+│   ├── app.config.ts
+│   └── app.routes.ts
+├── environments/
+│   ├── environment.ts          # Variables de entorno (desarrollo)
+│   └── environment.prod.ts     # Variables de entorno (producción)
+└── styles.scss                 # Estilos globales
+```
+
+## 🔧 Configuración
+
+### Variables de Entorno
+
+El archivo `src/environments/environment.ts` contiene la configuración del API:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: '/api'  // Usa proxy para desarrollo
+};
+```
+
+### Proxy Configuration
+
+El archivo `proxy.conf.json` redirige las peticiones al backend:
+
+```json
+{
+  "/api": {
+    "target": "https://localhost:7149",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
+```
+
+Para más detalles sobre la configuración, consulta [SETUP.md](./SETUP.md)
+
+## 🏗️ Scripts Disponibles
 
 ```bash
-ng test
+# Desarrollo con proxy configurado
+npm start
+
+# Build de producción
+npm run build
+
+# Ejecutar tests
+npm test
+
+# Build en modo watch
+npm run watch
 ```
 
-## Running end-to-end tests
+## 🔐 Autenticación
 
-For end-to-end (e2e) testing, run:
+### Flujo de Autenticación
 
-```bash
-ng e2e
-```
+1. Usuario ingresa credenciales en `/login`
+2. POST a `/api/auth/Login`
+3. Backend retorna tokens JWT
+4. Tokens se guardan en localStorage
+5. Redirección a `/dashboard`
+6. Guard protege rutas privadas
+7. Interceptor agrega token a todas las peticiones
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Endpoints
 
-## Additional Resources
+- **Login**: `POST /api/auth/Login`
+  - Body: `{ email: string, password: string }`
+  - Response: `{ userId, userName, email, role, accessToken, refreshToken, ... }`
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🎨 Tecnologías Utilizadas
+
+- **Angular 19** - Framework principal
+- **Angular Material 19** - Componentes UI
+- **TypeScript 5.7** - Lenguaje de programación
+- **RxJS 7.8** - Programación reactiva
+- **SCSS** - Preprocesador CSS
+
+## 📱 Diseño Responsive
+
+La aplicación está optimizada para:
+- 📱 **Móviles** (< 600px)
+- 📱 **Tablets** (600px - 960px)
+- 💻 **Desktop** (> 960px)
+
+## 🛡️ Seguridad
+
+- ✅ Tokens JWT para autenticación
+- ✅ Guards para protección de rutas
+- ✅ Interceptor HTTP automático
+- ✅ Validación de formularios
+- ✅ Manejo de errores HTTP
+- ✅ Sesiones persistentes
+
+## 📚 Documentación Adicional
+
+- [Configuración Detallada](./SETUP.md)
+- [Angular CLI Documentation](https://angular.dev/tools/cli)
+- [Angular Material Components](https://material.angular.io/components)
+
+## 📄 Licencia
+
+Este proyecto está bajo la licencia MIT.
+
+---
+
+Desarrollado con ❤️ usando Angular y Material Design
