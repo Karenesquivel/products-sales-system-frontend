@@ -15,6 +15,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { AuthService } from '../../services/auth.service';
 import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
+import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
 
 interface MenuItem {
   icon: string;
@@ -146,6 +147,21 @@ export class DashboardComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         console.log('Categoría creada:', result);
+      }
+    });
+  }
+
+  openCreateProductModal(): void {
+    const dialogRef = this.dialog.open(CreateProductModalComponent, {
+      width: '600px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Producto creado:', result);
       }
     });
   }

@@ -15,6 +15,7 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
 
 @Component({
   selector: 'app-products',
@@ -169,8 +170,23 @@ export class ProductsComponent implements OnInit {
   }
 
   openCreateModal(): void {
-    // TODO: Implement create modal
-    console.log('Abrir modal de crear producto');
+    const dialogRef = this.dialog.open(CreateProductModalComponent, {
+      width: '600px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // Reload products after creating
+        if (this.categoryFilter.value === 'all') {
+          this.loadProducts();
+        } else {
+          this.onCategoryFilterChange(this.categoryFilter.value || 'all');
+        }
+      }
+    });
   }
 
   openEditModal(product: Product): void {

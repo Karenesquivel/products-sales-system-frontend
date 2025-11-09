@@ -15,14 +15,6 @@ export interface Product {
   modificationDate: string;
 }
 
-export interface CreateProductRequest {
-  categoryId: string;
-  name: string;
-  price: number;
-  stock: number;
-  imageUrl: string;
-}
-
 export interface UpdateProductRequest {
   categoryId: string;
   name: string;
@@ -58,9 +50,17 @@ export class ProductService {
       .pipe(catchError(this.handleError));
   }
 
-  createProduct(request: CreateProductRequest): Observable<Product> {
+  /**
+   * FormData fields for creating a product:
+   * - categoryId: string
+   * - name: string
+   * - price: string (converted from number)
+   * - stock: string (converted from number)
+   * - image: File
+   */
+  createProduct(formData: FormData): Observable<Product> {
     return this.http
-      .post<Product>(`${this.apiUrl}/products`, request)
+      .post<Product>(`${this.apiUrl}/products`, formData)
       .pipe(catchError(this.handleError));
   }
 

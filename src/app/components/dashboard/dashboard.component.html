@@ -138,8 +138,13 @@
           </mat-card-header>
           <mat-card-content>
             <div class="actions-grid">
-              <button mat-raised-button color="primary" class="action-button">
-                <mat-icon>add</mat-icon>
+              <button
+                mat-raised-button
+                color="primary"
+                class="action-button"
+                (click)="openCreateProductModal()"
+              >
+                <mat-icon>add_shopping_cart</mat-icon>
                 <span>Nuevo Producto</span>
               </button>
               <button mat-raised-button color="accent" class="action-button">
