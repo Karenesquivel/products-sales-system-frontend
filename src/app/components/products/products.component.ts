@@ -14,6 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-products',
@@ -178,34 +179,48 @@ export class ProductsComponent implements OnInit {
   }
 
   deleteProduct(product: Product): void {
-    if (confirm(`¿Estás seguro de que deseas eliminar "${product.name}"?`)) {
-      this.productService.deleteProduct(product.id).subscribe({
-        next: () => {
-          this.snackBar.open(
-            `Producto "${product.name}" eliminado exitosamente`,
-            'Cerrar',
-            {
-              duration: 3000,
-              horizontalPosition: 'center',
-              verticalPosition: 'bottom',
-              panelClass: ['success-snackbar'],
-            }
-          );
-          this.loadProducts();
-        },
-        error: (error) => {
-          this.snackBar.open(
-            error.message || 'Error al eliminar el producto.',
-            'Cerrar',
-            {
-              duration: 5000,
-              horizontalPosition: 'center',
-              verticalPosition: 'bottom',
-              panelClass: ['error-snackbar'],
-            }
-          );
-        },
-      });
-    }
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '450px',
+      maxWidth: '95vw',
+      data: {
+        title: 'Eliminar Producto',
+        message: `¿Estás seguro de que deseas eliminar "${product.name}"? Esta acción no se puede deshacer.`,
+        confirmText: 'Eliminar',
+        cancelText: 'Cancelar',
+        type: 'danger',
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.productService.deleteProduct(product.id).subscribe({
+          next: () => {
+            this.snackBar.open(
+              `Producto "${product.name}" eliminado exitosamente`,
+              'Cerrar',
+              {
+                duration: 3000,
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
+                panelClass: ['success-snackbar'],
+              }
+            );
+            this.loadProducts();
+          },
+          error: (error) => {
+            this.snackBar.open(
+              error.message || 'Error al eliminar el producto.',
+              'Cerrar',
+              {
+                duration: 5000,
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
+                panelClass: ['error-snackbar'],
+              }
+            );
+          },
+        });
+      }
+    });
   }
 }

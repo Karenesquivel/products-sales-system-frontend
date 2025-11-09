@@ -1,0 +1,27 @@
+<div class="confirm-dialog">
+  <!-- Icon -->
+  <div class="dialog-icon" [class]="data.type">
+    <mat-icon>{{ getIconName() }}</mat-icon>
+  </div>
+
+  <!-- Content -->
+  <mat-dialog-content>
+    <h2 class="dialog-title">{{ data.title }}</h2>
+    <p class="dialog-message">{{ data.message }}</p>
+  </mat-dialog-content>
+
+  <!-- Actions -->
+  <mat-dialog-actions align="end">
+    <button mat-button class="cancel-button" (click)="onCancel()" type="button">
+      {{ data.cancelText }}
+    </button>
+    <button
+      mat-raised-button
+      [class]="'confirm-button ' + data.type"
+      (click)="onConfirm()"
+      type="button"
+    >
+      {{ data.confirmText }}
+    </button>
+  </mat-dialog-actions>
+</div>

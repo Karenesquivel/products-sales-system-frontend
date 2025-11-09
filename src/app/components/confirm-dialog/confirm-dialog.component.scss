@@ -1,0 +1,139 @@
+.confirm-dialog {
+  padding: 16px;
+  min-width: 320px;
+  max-width: 500px;
+
+  .dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: white;
+    }
+
+    &.warning {
+      background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    }
+
+    &.danger {
+      background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+    }
+
+    &.info {
+      background: linear-gradient(135deg, #2196f3 0%, #1565c0 100%);
+    }
+  }
+
+  mat-dialog-content {
+    padding: 0;
+    margin: 0;
+    text-align: center;
+
+    .dialog-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 12px;
+    }
+
+    .dialog-message {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.5;
+      margin: 0 0 24px;
+    }
+  }
+
+  mat-dialog-actions {
+    padding: 0;
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+
+    .cancel-button {
+      min-width: 100px;
+      height: 40px;
+      color: #666;
+    }
+
+    .confirm-button {
+      min-width: 100px;
+      height: 40px;
+      color: white;
+
+      &.warning {
+        background-color: #ff9800;
+
+        &:hover {
+          background-color: #f57c00;
+        }
+      }
+
+      &.danger {
+        background-color: #f44336;
+
+        &:hover {
+          background-color: #c62828;
+        }
+      }
+
+      &.info {
+        background-color: #2196f3;
+
+        &:hover {
+          background-color: #1565c0;
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .confirm-dialog {
+    min-width: 280px;
+    padding: 12px;
+
+    .dialog-icon {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+
+      mat-icon {
+        font-size: 40px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    mat-dialog-content {
+      .dialog-title {
+        font-size: 20px;
+      }
+
+      .dialog-message {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+    }
+
+    mat-dialog-actions {
+      flex-direction: column-reverse;
+      gap: 8px;
+
+      .cancel-button,
+      .confirm-button {
+        width: 100%;
+      }
+    }
+  }
+}

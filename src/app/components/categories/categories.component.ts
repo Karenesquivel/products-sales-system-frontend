@@ -11,6 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Category, CategoryService } from '../../services/category.service';
 import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
 import { EditCategoryModalComponent } from '../edit-category-modal/edit-category-modal.component';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-categories',
@@ -105,35 +106,49 @@ export class CategoriesComponent implements OnInit {
   }
 
   deleteCategory(category: Category): void {
-    if (confirm(`¿Estás seguro de eliminar la categoría "${category.name}"?`)) {
-      this.categoryService.deleteCategory(category.id).subscribe({
-        next: () => {
-          this.snackBar.open(
-            `Categoría "${category.name}" eliminada exitosamente`,
-            'Cerrar',
-            {
-              duration: 4000,
-              horizontalPosition: 'end',
-              verticalPosition: 'top',
-              panelClass: ['success-snackbar'],
-            }
-          );
-          this.loadCategories();
-        },
-        error: (error) => {
-          this.snackBar.open(
-            error.message || 'Error al eliminar categoría',
-            'Cerrar',
-            {
-              duration: 4000,
-              horizontalPosition: 'end',
-              verticalPosition: 'top',
-              panelClass: ['error-snackbar'],
-            }
-          );
-        },
-      });
-    }
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '450px',
+      maxWidth: '95vw',
+      data: {
+        title: 'Eliminar Categoría',
+        message: `¿Estás seguro de que deseas eliminar la categoría "${category.name}"? Esta acción no se puede deshacer.`,
+        confirmText: 'Eliminar',
+        cancelText: 'Cancelar',
+        type: 'danger',
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.categoryService.deleteCategory(category.id).subscribe({
+          next: () => {
+            this.snackBar.open(
+              `Categoría "${category.name}" eliminada exitosamente`,
+              'Cerrar',
+              {
+                duration: 4000,
+                horizontalPosition: 'end',
+                verticalPosition: 'top',
+                panelClass: ['success-snackbar'],
+              }
+            );
+            this.loadCategories();
+          },
+          error: (error) => {
+            this.snackBar.open(
+              error.message || 'Error al eliminar categoría',
+              'Cerrar',
+              {
+                duration: 4000,
+                horizontalPosition: 'end',
+                verticalPosition: 'top',
+                panelClass: ['error-snackbar'],
+              }
+            );
+          },
+        });
+      }
+    });
   }
 
   formatDate(dateString: string): string {
