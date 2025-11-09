@@ -37,6 +37,12 @@ export class CategoryService {
       .pipe(catchError(this.handleError));
   }
 
+  getActiveCategories(): Observable<Category[]> {
+    return this.http
+      .get<Category[]>(`${this.apiUrl}/categories/active`)
+      .pipe(catchError(this.handleError));
+  }
+
   createCategory(name: string, description: string): Observable<Category> {
     const request: CreateCategoryRequest = { name, description };
 
