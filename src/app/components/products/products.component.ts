@@ -16,6 +16,7 @@ import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
+import { EditProductModalComponent } from '../edit-product-modal/edit-product-modal.component';
 
 @Component({
   selector: 'app-products',
@@ -190,8 +191,24 @@ export class ProductsComponent implements OnInit {
   }
 
   openEditModal(product: Product): void {
-    // TODO: Implement edit modal
-    console.log('Editar producto:', product);
+    const dialogRef = this.dialog.open(EditProductModalComponent, {
+      width: '600px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+      data: product,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        // Reload products after editing
+        if (this.categoryFilter.value === 'all') {
+          this.loadProducts();
+        } else {
+          this.onCategoryFilterChange(this.categoryFilter.value || 'all');
+        }
+      }
+    });
   }
 
   deleteProduct(product: Product): void {

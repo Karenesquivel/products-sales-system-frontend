@@ -1,0 +1,203 @@
+<div class="modal-header">
+  <h2 mat-dialog-title>
+    <mat-icon>edit</mat-icon>
+    Editar Producto
+  </h2>
+  <button
+    mat-icon-button
+    class="close-button"
+    (click)="onCancel()"
+    type="button"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="productForm" class="product-form">
+    <!-- Category -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Categoría</mat-label>
+      <mat-select
+        formControlName="categoryId"
+        placeholder="Selecciona una categoría"
+      >
+        @for (category of categories(); track category.id) {
+        <mat-option [value]="category.id">{{ category.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix>category</mat-icon>
+      @if (productForm.get('categoryId')?.invalid &&
+      productForm.get('categoryId')?.touched) {
+      <mat-error>{{ getCategoryErrorMessage() }}</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre del Producto</mat-label>
+      <input
+        matInput
+        formControlName="name"
+        placeholder="Ej: Smartphone Galaxy A55"
+        maxlength="100"
+      />
+      <mat-icon matPrefix>shopping_bag</mat-icon>
+      @if (productForm.get('name')?.invalid && productForm.get('name')?.touched)
+      {
+      <mat-error>{{ getNameErrorMessage() }}</mat-error>
+      }
+      <mat-hint align="end"
+        >{{ productForm.get("name")?.value?.length || 0 }}/100</mat-hint
+      >
+    </mat-form-field>
+
+    <!-- Price and Stock Row -->
+    <div class="form-row">
+      <!-- Price -->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Precio</mat-label>
+        <input
+          matInput
+          formControlName="price"
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="1200.00"
+        />
+        <span matTextPrefix>$&nbsp;</span>
+        <mat-icon matPrefix>attach_money</mat-icon>
+        @if (productForm.get('price')?.invalid &&
+        productForm.get('price')?.touched) {
+        <mat-error>{{ getPriceErrorMessage() }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Stock -->
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Stock</mat-label>
+        <input
+          matInput
+          formControlName="stock"
+          type="number"
+          min="0"
+          placeholder="15"
+        />
+        <span matTextSuffix>&nbsp;unidades</span>
+        <mat-icon matPrefix>inventory</mat-icon>
+        @if (productForm.get('stock')?.invalid &&
+        productForm.get('stock')?.touched) {
+        <mat-error>{{ getStockErrorMessage() }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <!-- Status Toggle -->
+    <div class="status-toggle-container">
+      <mat-slide-toggle formControlName="isActive" color="primary">
+        <span class="toggle-label">
+          <mat-icon>{{
+            productForm.get("isActive")?.value ? "check_circle" : "cancel"
+          }}</mat-icon>
+          <span>{{
+            productForm.get("isActive")?.value
+              ? "Producto Activo"
+              : "Producto Inactivo"
+          }}</span>
+        </span>
+      </mat-slide-toggle>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="image-upload-container">
+      <label class="upload-label">
+        <mat-icon>image</mat-icon>
+        <span>Imagen del Producto</span>
+      </label>
+
+      <div class="upload-area has-image">
+        <div class="image-preview">
+          <img [src]="imagePreview" alt="Vista previa" class="preview-image" />
+          <div class="image-actions">
+            @if (hasImageChanged) {
+            <button
+              mat-icon-button
+              type="button"
+              (click)="removeImage()"
+              matTooltip="Restaurar imagen original"
+              class="restore-button"
+            >
+              <mat-icon>undo</mat-icon>
+            </button>
+            }
+            <input
+              type="file"
+              accept="image/*"
+              (change)="onFileSelected($event)"
+              #fileInput
+              hidden
+            />
+            <button
+              mat-icon-button
+              type="button"
+              (click)="fileInput.click()"
+              matTooltip="Cambiar imagen"
+              class="change-button"
+            >
+              <mat-icon>edit</mat-icon>
+            </button>
+          </div>
+          @if (hasImageChanged && selectedFile) {
+          <p class="image-name">
+            <mat-icon>new_releases</mat-icon>
+            Nueva: {{ selectedFile.name }}
+          </p>
+          } @else {
+          <p class="image-name">
+            <mat-icon>check_circle</mat-icon>
+            Imagen actual
+          </p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box">
+      <mat-icon>info</mat-icon>
+      <div>
+        <p><strong>Consejos:</strong></p>
+        <ul>
+          <li>Si no cambias la imagen, se mantendrá la actual</li>
+          <li>La nueva imagen debe ser JPG, PNG o GIF (máx. 5MB)</li>
+          <li>El precio puede incluir hasta 2 decimales</li>
+        </ul>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="loading()">
+    Cancelar
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    (click)="onSubmit()"
+    [disabled]="loading() || productForm.invalid"
+  >
+    @if (loading()) {
+    <ng-container>
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Actualizando...</span>
+    </ng-container>
+    } @else {
+    <ng-container>
+      <mat-icon>save</mat-icon>
+      <span>Guardar Cambios</span>
+    </ng-container>
+    }
+  </button>
+</mat-dialog-actions>

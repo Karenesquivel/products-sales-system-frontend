@@ -15,15 +15,6 @@ export interface Product {
   modificationDate: string;
 }
 
-export interface UpdateProductRequest {
-  categoryId: string;
-  name: string;
-  price: number;
-  stock: number;
-  imageUrl: string;
-  isActive: boolean;
-}
-
 @Injectable({
   providedIn: 'root',
 })
@@ -64,9 +55,20 @@ export class ProductService {
       .pipe(catchError(this.handleError));
   }
 
-  updateProduct(id: string, request: UpdateProductRequest): Observable<void> {
+  /**
+   * FormData fields for creating a product:
+   * - categoryId: string
+   * - name: string
+   * - price: string (converted from number)
+   * - stock: string (converted from number)
+   * - image?: File
+   * - isActive: boolean
+   * - modificationDate: string (current date)
+   * - createdDate: string (current date)
+   */
+  updateProduct(id: string, formData: FormData): Observable<void> {
     return this.http
-      .put<void>(`${this.apiUrl}/products/${id}`, request)
+      .put<void>(`${this.apiUrl}/products/${id}`, formData)
       .pipe(catchError(this.handleError));
   }
 
