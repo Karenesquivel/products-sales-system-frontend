@@ -10,8 +10,10 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { AuthService } from '../../services/auth.service';
+import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
 
 interface MenuItem {
   icon: string;
@@ -34,6 +36,7 @@ interface MenuItem {
     MatDividerModule,
     MatCardModule,
     MatTooltipModule,
+    MatDialogModule,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
@@ -57,7 +60,8 @@ export class DashboardComponent {
   constructor(
     public authService: AuthService,
     private router: Router,
-    private breakpointObserver: BreakpointObserver
+    private breakpointObserver: BreakpointObserver,
+    private dialog: MatDialog
   ) {
     // Observe screen size changes
     this.breakpointObserver
@@ -100,5 +104,20 @@ export class DashboardComponent {
   getUserName(): string {
     const user = this.user();
     return user?.userName || 'Usuario';
+  }
+
+  openCreateCategoryModal(): void {
+    const dialogRef = this.dialog.open(CreateCategoryModalComponent, {
+      width: '500px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('Categoría creada:', result);
+      }
+    });
   }
 }

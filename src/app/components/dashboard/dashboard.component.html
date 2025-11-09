@@ -148,7 +148,11 @@
                 <mat-icon>person_add</mat-icon>
                 <span>Nuevo Usuario</span>
               </button>
-              <button mat-raised-button class="action-button">
+              <button
+                mat-raised-button
+                class="action-button"
+                (click)="openCreateCategoryModal()"
+              >
                 <mat-icon>category</mat-icon>
                 <span>Nueva Categoría</span>
               </button>
