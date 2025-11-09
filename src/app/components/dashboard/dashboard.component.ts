@@ -19,6 +19,7 @@ interface MenuItem {
   icon: string;
   label: string;
   route: string;
+  disabled?: boolean;
 }
 
 @Component({
@@ -52,9 +53,14 @@ export class DashboardComponent {
     { icon: 'dashboard', label: 'Panel Principal', route: '/dashboard' },
     { icon: 'inventory_2', label: 'Productos', route: '/dashboard/products' },
     { icon: 'shopping_cart', label: 'Ventas', route: '/dashboard/sales' },
-    { icon: 'people', label: 'Clientes', route: '/dashboard/customers' },
-    { icon: 'bar_chart', label: 'Reportes', route: '/dashboard/reports' },
-    { icon: 'settings', label: 'Configuración', route: '/dashboard/settings' },
+    { icon: 'people', label: 'Usuarios', route: '/dashboard/users' },
+    { icon: 'category', label: 'Categorías', route: '/dashboard/categories' },
+    {
+      icon: 'bar_chart',
+      label: 'Reportes',
+      route: '/dashboard/reports',
+      disabled: true,
+    },
   ];
 
   constructor(

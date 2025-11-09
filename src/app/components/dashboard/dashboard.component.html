@@ -52,6 +52,7 @@
         @for (item of menuItems; track item.route) {
         <a
           mat-list-item
+          [disabled]="item.disabled"
           [routerLink]="item.route"
           routerLinkActive="active-link"
           [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
