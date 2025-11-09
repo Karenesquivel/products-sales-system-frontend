@@ -3,6 +3,7 @@ import { authGuard } from './guards/auth.guard';
 import { LoginComponent } from './components/login/login.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { RegisterUserComponent } from './components/register-user/register-user.component';
+import { CategoriesComponent } from './components/categories/categories.component';
 
 export const routes: Routes = [
   {
@@ -17,6 +18,11 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     component: DashboardComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'dashboard/categories',
+    component: CategoriesComponent,
     canActivate: [authGuard],
   },
   {
