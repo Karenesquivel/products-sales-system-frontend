@@ -19,11 +19,12 @@ export const routes: Routes = [
     path: 'dashboard',
     component: DashboardComponent,
     canActivate: [authGuard],
-  },
-  {
-    path: 'dashboard/categories',
-    component: CategoriesComponent,
-    canActivate: [authGuard],
+    children: [
+      {
+        path: 'categories',
+        component: CategoriesComponent,
+      },
+    ],
   },
   {
     path: 'register-user',

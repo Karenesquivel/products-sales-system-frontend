@@ -70,6 +70,11 @@
     <!-- Main Content -->
     <mat-sidenav-content class="main-content">
       <div class="content-wrapper">
+        <!-- Router Outlet for child routes -->
+        <router-outlet></router-outlet>
+
+        <!-- Dashboard Home Content (only shown when no child route) -->
+        @if (!hasActiveChildRoute()) {
         <!-- Welcome Card -->
         <mat-card class="welcome-card">
           <mat-card-header>
@@ -160,9 +165,7 @@
             </div>
           </mat-card-content>
         </mat-card>
-
-        <!-- Router Outlet for nested routes -->
-        <router-outlet></router-outlet>
+        }
       </div>
     </mat-sidenav-content>
   </mat-sidenav-container>

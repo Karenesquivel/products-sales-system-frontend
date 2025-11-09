@@ -1,6 +1,7 @@
 import { Component, signal, computed, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSidenavModule, MatSidenav } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
@@ -47,6 +48,7 @@ export class DashboardComponent {
 
   isMobile = signal(false);
   isTablet = signal(false);
+  hasChildRoute = signal(false);
   user = computed(() => this.authService.user());
 
   menuItems: MenuItem[] = [
@@ -76,6 +78,27 @@ export class DashboardComponent {
         this.isMobile.set(result.breakpoints[Breakpoints.XSmall]);
         this.isTablet.set(result.breakpoints[Breakpoints.Small]);
       });
+
+    // Detect child route activation
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.updateChildRouteStatus();
+      });
+
+    // Initial check
+    this.updateChildRouteStatus();
+  }
+
+  private updateChildRouteStatus(): void {
+    const currentUrl = this.router.url;
+    this.hasChildRoute.set(
+      currentUrl !== '/dashboard' && currentUrl.startsWith('/dashboard/')
+    );
+  }
+
+  hasActiveChildRoute(): boolean {
+    return this.hasChildRoute();
   }
 
   getSidenavMode(): 'side' | 'over' {
