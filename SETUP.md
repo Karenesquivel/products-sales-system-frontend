@@ -35,7 +35,7 @@ El archivo `proxy.conf.json` redirige las peticiones `/api` al backend en `https
 ## 🔐 Autenticación
 
 ### Endpoint de Login
-- **URL**: `/api/auth/Login`
+- **URL**: `/api/auth/login`
 - **Método**: POST
 - **Body**:
 ```json
@@ -58,6 +58,17 @@ El archivo `proxy.conf.json` redirige las peticiones `/api` al backend en `https
   "refreshTokenExpiration": "2025-12-08T23:17:15.0061823Z"
 }
 ```
+
+### Endpoint de Logout
+- **URL**: `/api/auth/logout`
+- **Método**: POST
+- **Body**:
+```json
+{
+  "RefreshToken": "01K63rRCwBdxM/2mm1kO/lRDj9ZiFTKnncohJLg2KLRwCuwbioiIpPpFr5OOMypD6YXUByuq4qAhMx3sI2Xrbg=="
+}
+```
+- **Nota**: El logout limpia la sesión local incluso si la petición al servidor falla
 
 ### Almacenamiento de Tokens
 
@@ -133,13 +144,22 @@ src/
 
 ## 🔄 Flujo de Autenticación
 
+### Login
 1. Usuario ingresa credenciales en `/login`
-2. El servicio `AuthService` envía POST a `/api/auth/Login`
+2. El servicio `AuthService` envía POST a `/api/auth/login`
 3. El backend valida y retorna los tokens
 4. Los tokens se guardan en `localStorage`
 5. El usuario es redirigido a `/dashboard`
 6. El `authGuard` protege las rutas privadas
 7. El `authInterceptor` agrega el token a cada petición HTTP
+
+### Logout
+1. Usuario hace clic en "Cerrar Sesión"
+2. El servicio `AuthService` envía POST a `/api/auth/logout` con el `refreshToken`
+3. El backend invalida el token en el servidor
+4. Se limpia la sesión local (`localStorage`)
+5. El usuario es redirigido a `/login`
+6. Si la petición al servidor falla, la sesión local se limpia de todas formas
 
 ## 🚨 Manejo de Errores
 

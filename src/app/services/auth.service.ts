@@ -27,6 +27,10 @@ export interface LoginResponse {
   refreshTokenExpiration: string;
 }
 
+export interface LogoutRequest {
+  RefreshToken: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -63,7 +67,7 @@ export class AuthService {
     const loginRequest: LoginRequest = { email, password };
 
     return this.http
-      .post<LoginResponse>(`${this.apiUrl}/auth/Login`, loginRequest)
+      .post<LoginResponse>(`${this.apiUrl}/auth/login`, loginRequest)
       .pipe(
         map((response: LoginResponse) => {
           // Store user data
@@ -97,6 +101,32 @@ export class AuthService {
   }
 
   logout(): void {
+    const refreshToken = localStorage.getItem('refreshToken');
+
+    if (refreshToken) {
+      // Llamar al endpoint de logout del backend
+      const logoutRequest: LogoutRequest = {
+        RefreshToken: refreshToken,
+      };
+
+      this.http.post(`${this.apiUrl}/auth/logout`, logoutRequest).subscribe({
+        next: () => {
+          console.log('Logout exitoso en el servidor');
+          this.performLogout();
+        },
+        error: (error) => {
+          console.error('Error al hacer logout en el servidor:', error);
+          // Aunque falle el logout en el servidor, limpiamos la sesión local
+          this.performLogout();
+        },
+      });
+    } else {
+      // Si no hay refresh token, solo limpiamos la sesión local
+      this.performLogout();
+    }
+  }
+
+  private performLogout(): void {
     this.currentUser.set(null);
     this.isAuthenticatedSignal.set(false);
     this.clearSession();

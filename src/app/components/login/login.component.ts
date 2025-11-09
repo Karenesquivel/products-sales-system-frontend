@@ -50,8 +50,8 @@ export class LoginComponent {
     }
 
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      email: ['admin1@example.com', [Validators.required, Validators.email]],
+      password: ['Admin123!', [Validators.required, Validators.minLength(6)]],
     });
 
     // Get return url from route parameters or default to '/dashboard'

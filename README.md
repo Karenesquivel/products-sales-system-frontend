@@ -123,9 +123,13 @@ npm run watch
 
 ### Endpoints
 
-- **Login**: `POST /api/auth/Login`
+- **Login**: `POST /api/auth/login`
   - Body: `{ email: string, password: string }`
   - Response: `{ userId, userName, email, role, accessToken, refreshToken, ... }`
+
+- **Logout**: `POST /api/auth/logout`
+  - Body: `{ RefreshToken: string }`
+  - Limpia la sesión local y el token en el servidor
 
 ## 🎨 Tecnologías Utilizadas
 
