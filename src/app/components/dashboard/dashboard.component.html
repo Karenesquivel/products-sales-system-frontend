@@ -123,20 +123,6 @@
               </div>
             </mat-card-content>
           </mat-card>
-
-          <mat-card class="stat-card">
-            <mat-card-content>
-              <div class="stat-content">
-                <div class="stat-icon revenue">
-                  <mat-icon>attach_money</mat-icon>
-                </div>
-                <div class="stat-info">
-                  <div class="stat-value">$45.2K</div>
-                  <div class="stat-label">Ingresos</div>
-                </div>
-              </div>
-            </mat-card-content>
-          </mat-card>
         </div>
 
         <!-- Quick Actions -->
@@ -154,13 +140,17 @@
                 <mat-icon>point_of_sale</mat-icon>
                 <span>Nueva Venta</span>
               </button>
-              <button mat-raised-button class="action-button">
+              <button
+                mat-raised-button
+                class="action-button"
+                [routerLink]="['/register-user']"
+              >
                 <mat-icon>person_add</mat-icon>
-                <span>Nuevo Cliente</span>
+                <span>Nuevo Usuario</span>
               </button>
               <button mat-raised-button class="action-button">
-                <mat-icon>analytics</mat-icon>
-                <span>Ver Reportes</span>
+                <mat-icon>category</mat-icon>
+                <span>Nueva Categoría</span>
               </button>
             </div>
           </mat-card-content>

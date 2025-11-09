@@ -31,6 +31,21 @@ export interface LogoutRequest {
   RefreshToken: string;
 }
 
+export interface RegisterRequest {
+  userName: string;
+  email: string;
+  password: string;
+  role: 'Admin' | 'Usuario';
+}
+
+export interface RegisterResponse {
+  userId: string;
+  userName: string;
+  email: string;
+  role: string;
+  message?: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -131,6 +146,24 @@ export class AuthService {
     this.isAuthenticatedSignal.set(false);
     this.clearSession();
     this.router.navigate(['/login']);
+  }
+
+  register(
+    userName: string,
+    email: string,
+    password: string,
+    role: 'Admin' | 'Usuario'
+  ): Observable<RegisterResponse> {
+    const registerRequest: RegisterRequest = {
+      userName,
+      email,
+      password,
+      role,
+    };
+
+    return this.http
+      .post<RegisterResponse>(`${this.apiUrl}/auth/register`, registerRequest)
+      .pipe(catchError(this.handleError));
   }
 
   private clearSession(): void {
