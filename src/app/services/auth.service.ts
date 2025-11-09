@@ -115,10 +115,10 @@ export class AuthService {
       );
   }
 
-  logout(): void {
+  logout(callBackend: boolean = true): void {
     const refreshToken = localStorage.getItem('refreshToken');
 
-    if (refreshToken) {
+    if (refreshToken && callBackend) {
       // Llamar al endpoint de logout del backend
       const logoutRequest: LogoutRequest = {
         RefreshToken: refreshToken,
@@ -136,7 +136,7 @@ export class AuthService {
         },
       });
     } else {
-      // Si no hay refresh token, solo limpiamos la sesión local
+      // Si no hay refresh token o no se debe llamar al backend, solo limpiamos la sesión local
       this.performLogout();
     }
   }
