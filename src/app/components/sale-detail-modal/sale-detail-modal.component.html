@@ -1,0 +1,123 @@
+<div class="modal-header">
+  <h2 mat-dialog-title>
+    <mat-icon>receipt_long</mat-icon>
+    Detalle de Venta
+  </h2>
+  <button
+    mat-icon-button
+    class="close-button"
+    (click)="onClose()"
+    type="button"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <!-- Loading State -->
+  @if (loading()) {
+  <div class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Cargando detalle de venta...</p>
+  </div>
+  }
+
+  <!-- Sale Detail -->
+  @else if (sale()) {
+  <div class="sale-detail-container">
+    <!-- Sale Info Card -->
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="info-grid">
+          <div class="info-item">
+            <mat-icon>fingerprint</mat-icon>
+            <div>
+              <span class="info-label">ID de Venta</span>
+              <span class="info-value">{{ sale()!.id }}</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <mat-icon>event</mat-icon>
+            <div>
+              <span class="info-label">Fecha de Venta</span>
+              <span class="info-value">{{ formatDate(sale()!.saleDate) }}</span>
+            </div>
+          </div>
+
+          @if (sale()!.remarks) {
+          <div class="info-item full-width">
+            <mat-icon>comment</mat-icon>
+            <div>
+              <span class="info-label">Observaciones</span>
+              <span class="info-value remarks">{{ sale()!.remarks }}</span>
+            </div>
+          </div>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sale Items Section -->
+    <div class="items-section">
+      <h3 class="section-title">
+        <mat-icon>shopping_basket</mat-icon>
+        Productos ({{ sale()!.saleItems.length }})
+      </h3>
+
+      @if (sale()!.saleItems.length === 0) {
+      <div class="empty-items">
+        <mat-icon>inventory</mat-icon>
+        <p>No hay productos en esta venta</p>
+      </div>
+      } @else {
+      <mat-list class="items-list">
+        @for (item of sale()!.saleItems; track item.productId; let i = $index) {
+        <mat-list-item class="sale-item">
+          <div class="item-content">
+            <div class="item-number">{{ i + 1 }}</div>
+            <div class="item-info">
+              <span class="item-name">{{
+                getProductName(item.productId)
+              }}</span>
+              <span class="item-details">
+                Cantidad: {{ item.quantity }} × Precio:
+                {{ formatCurrency(item.unitPrice) }}
+              </span>
+            </div>
+            <div class="item-subtotal">
+              {{ formatCurrency(item.subtotal) }}
+            </div>
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+        }
+      </mat-list>
+      }
+    </div>
+
+    <!-- Total Section -->
+    <div class="total-section">
+      <div class="total-content">
+        <span class="total-label">Total de la Venta</span>
+        <span class="total-amount">{{ formatCurrency(sale()!.total) }}</span>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Error State -->
+  @else {
+  <div class="error-container">
+    <mat-icon>error_outline</mat-icon>
+    <p>No se pudo cargar el detalle de la venta</p>
+  </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="onClose()">
+    <mat-icon>close</mat-icon>
+    <span>Cerrar</span>
+  </button>
+</mat-dialog-actions>

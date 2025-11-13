@@ -108,6 +108,14 @@
               <div class="actions-cell">
                 <button
                   mat-icon-button
+                  class="action-button detail-button"
+                  (click)="openDetailModal(sale)"
+                  matTooltip="Ver detalle"
+                >
+                  <mat-icon>visibility</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
                   class="action-button delete-button"
                   (click)="deleteSale(sale)"
                   matTooltip="Eliminar venta"

@@ -12,6 +12,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Sale, SaleService } from '../../services/sale.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { CreateSaleModalComponent } from '../create-sale-modal/create-sale-modal.component';
+import { SaleDetailModalComponent } from '../sale-detail-modal/sale-detail-modal.component';
 
 @Component({
   selector: 'app-sales',
@@ -105,6 +106,16 @@ export class SalesComponent implements OnInit {
       if (result) {
         this.loadSales();
       }
+    });
+  }
+
+  openDetailModal(sale: Sale): void {
+    this.dialog.open(SaleDetailModalComponent, {
+      width: '700px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+      data: { saleId: sale.id },
     });
   }
 

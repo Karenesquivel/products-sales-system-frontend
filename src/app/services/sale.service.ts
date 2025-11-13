@@ -21,7 +21,7 @@ export interface Sale {
   user: any | null;
   saleItems: SaleItem[];
   createdDate: string;
-  modificationDate: string | null;
+  modificationDate?: string | null;
 }
 
 export interface CreateSaleItemRequest {
@@ -58,6 +58,12 @@ export class SaleService {
   getSales(): Observable<Sale[]> {
     return this.http
       .get<Sale[]>(`${this.apiUrl}/sales`)
+      .pipe(catchError(this.handleError));
+  }
+
+  getSaleById(id: string): Observable<Sale> {
+    return this.http
+      .get<Sale>(`${this.apiUrl}/sales/${id}`)
       .pipe(catchError(this.handleError));
   }
 
