@@ -1,5 +1,5 @@
-<div class="users-container">
-  <mat-card class="users-card">
+<div class="section-container">
+  <mat-card class="section-card">
     <!-- Header -->
     <mat-card-header>
       <div class="header-content">
@@ -57,7 +57,11 @@
       <!-- Table -->
       @else {
       <div class="table-container">
-        <table mat-table [dataSource]="dataSource" class="users-table">
+        <table
+          mat-table
+          [dataSource]="dataSource"
+          class="data-content-table users-table"
+        >
           <!-- Username Column -->
           <ng-container matColumnDef="userName">
             <th mat-header-cell *matHeaderCellDef>Usuario</th>
@@ -66,7 +70,7 @@
                 <div class="user-avatar">
                   {{ user.userName.charAt(0).toUpperCase() }}
                 </div>
-                <span class="user-name">{{ user.userName }}</span>
+                <span class="main-text">{{ user.userName }}</span>
               </div>
             </td>
           </ng-container>

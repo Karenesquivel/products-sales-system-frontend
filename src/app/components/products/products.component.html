@@ -1,5 +1,5 @@
-<div class="products-container">
-  <mat-card class="products-card">
+<div class="section-container">
+  <mat-card class="section-card products-card">
     <!-- Header -->
     <mat-card-header>
       <div class="header-content">
@@ -66,17 +66,17 @@
         <mat-icon>inventory</mat-icon>
         <h3>No hay productos</h3>
         <p>Comienza agregando tu primer producto al catálogo</p>
-        <button mat-raised-button color="primary" (click)="openCreateModal()">
-          <mat-icon>add</mat-icon>
-          <span>Crear Producto</span>
-        </button>
       </div>
       }
 
       <!-- Table -->
       @else {
       <div class="table-container">
-        <table mat-table [dataSource]="dataSource" class="products-table">
+        <table
+          mat-table
+          [dataSource]="dataSource"
+          class="data-content-table products-table"
+        >
           <!-- Image Column -->
           <ng-container matColumnDef="image">
             <th mat-header-cell *matHeaderCellDef>Imagen</th>
@@ -101,7 +101,7 @@
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef>Nombre</th>
             <td mat-cell *matCellDef="let product">
-              <span class="product-name">{{ product.name }}</span>
+              <span class="main-text">{{ product.name }}</span>
             </td>
           </ng-container>
 
@@ -119,7 +119,7 @@
           <ng-container matColumnDef="price">
             <th mat-header-cell *matHeaderCellDef>Precio</th>
             <td mat-cell *matCellDef="let product">
-              <span class="price-text">{{ formatPrice(product.price) }}</span>
+              <span>{{ formatPrice(product.price) }}</span>
             </td>
           </ng-container>
 

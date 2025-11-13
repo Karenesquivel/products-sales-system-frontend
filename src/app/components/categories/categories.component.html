@@ -1,5 +1,5 @@
-<div class="categories-container">
-  <mat-card class="categories-card">
+<div class="section-container">
+  <mat-card class="section-card">
     <mat-card-header>
       <div class="header-content">
         <div class="header-left">
@@ -45,21 +45,21 @@
         <mat-icon>inbox</mat-icon>
         <h3>No hay categorías</h3>
         <p>Crea tu primera categoría para comenzar</p>
-        <button mat-raised-button color="primary" (click)="openCreateModal()">
-          <mat-icon>add</mat-icon>
-          Crear Categoría
-        </button>
       </div>
       } @else {
       <div class="table-container">
-        <table mat-table [dataSource]="categories()" class="categories-table">
+        <table
+          mat-table
+          [dataSource]="categories()"
+          class="data-content-table categories-table"
+        >
           <!-- Name Column -->
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef>Nombre</th>
             <td mat-cell *matCellDef="let category">
               <div class="name-cell">
                 <mat-icon class="category-icon">label</mat-icon>
-                <span class="category-name">{{ category.name }}</span>
+                <span class="main-text">{{ category.name }}</span>
               </div>
             </td>
           </ng-container>
@@ -68,7 +68,7 @@
           <ng-container matColumnDef="description">
             <th mat-header-cell *matHeaderCellDef>Descripción</th>
             <td mat-cell *matCellDef="let category">
-              <span class="description-text">{{ category.description }}</span>
+              <span class="ellipsis-text">{{ category.description }}</span>
             </td>
           </ng-container>
 
@@ -101,19 +101,17 @@
               <div class="actions-cell">
                 <button
                   mat-icon-button
-                  color="primary"
+                  class="action-button edit-button"
                   (click)="openEditModal(category)"
-                  matTooltip="Editar"
-                  class="action-button"
+                  matTooltip="Editar categoría"
                 >
                   <mat-icon>edit</mat-icon>
                 </button>
                 <button
                   mat-icon-button
-                  color="warn"
+                  class="action-button delete-button"
                   (click)="deleteCategory(category)"
-                  matTooltip="Eliminar"
-                  class="action-button"
+                  matTooltip="Eliminar categoría"
                 >
                   <mat-icon>delete</mat-icon>
                 </button>
