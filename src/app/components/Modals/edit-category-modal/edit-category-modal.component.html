@@ -1,8 +1,8 @@
 <div class="modal-header">
-  <div class="header-content">
-    <mat-icon class="header-icon">edit</mat-icon>
-    <h2 mat-dialog-title>Editar Categoría</h2>
-  </div>
+  <h2 mat-dialog-title>
+    <mat-icon>edit</mat-icon>
+    Editar Categoría
+  </h2>
   <button
     mat-icon-button
     class="close-button"
@@ -59,14 +59,11 @@
     <div class="status-toggle-container">
       <mat-slide-toggle formControlName="isActive" color="primary">
         <span class="toggle-label">
-          <mat-icon>{{
-            categoryForm.get("isActive")?.value ? "check_circle" : "cancel"
-          }}</mat-icon>
-          <span>{{
+          {{
             categoryForm.get("isActive")?.value
               ? "Categoría Activa"
               : "Categoría Inactiva"
-          }}</span>
+          }}
         </span>
       </mat-slide-toggle>
     </div>
@@ -80,34 +77,21 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button
-    mat-button
-    type="button"
-    (click)="cancel()"
-    [disabled]="loading()"
-    class="cancel-button"
-  >
+  <button mat-button type="button" (click)="cancel()" [disabled]="loading()">
     <mat-icon>close</mat-icon>
     Cancelar
   </button>
   <button
-    mat-raised-button
+    mat-fab
+    extended
     color="primary"
     type="button"
     (click)="onSubmit()"
     [disabled]="loading()"
     class="submit-button"
   >
-    @if (loading()) {
-    <ng-container>
-      <mat-spinner diameter="20"></mat-spinner>
-      <span>Guardando...</span>
-    </ng-container>
-    } @else {
-    <ng-container>
-      <mat-icon>save</mat-icon>
-      <span>Guardar Cambios</span>
-    </ng-container>
-    }
+    <mat-spinner diameter="20" *ngIf="loading()"></mat-spinner>
+    <mat-icon *ngIf="!loading()">save</mat-icon>
+    {{ loading() ? "Guardando..." : "Guardar Cambios" }}
   </button>
 </mat-dialog-actions>

@@ -1,8 +1,8 @@
 <div class="modal-header">
-  <div class="header-content">
-    <mat-icon class="header-icon">category</mat-icon>
-    <h2 mat-dialog-title>Crear Nueva Categoría</h2>
-  </div>
+  <h2 mat-dialog-title>
+    <mat-icon>category</mat-icon>
+    Crear Nueva Categoría
+  </h2>
   <button
     mat-icon-button
     class="close-button"
@@ -66,34 +66,19 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button
-    mat-button
-    type="button"
-    (click)="cancel()"
-    [disabled]="loading()"
-    class="cancel-button"
-  >
+  <button mat-button type="button" (click)="cancel()" [disabled]="loading()">
     <mat-icon>close</mat-icon>
     Cancelar
   </button>
   <button
-    mat-raised-button
-    color="primary"
-    type="button"
+    mat-fab
+    extended
+    type="submit"
     (click)="onSubmit()"
     [disabled]="loading()"
-    class="submit-button"
   >
-    @if (loading()) {
-    <ng-container>
-      <mat-spinner diameter="20"></mat-spinner>
-      <span>Creando...</span>
-    </ng-container>
-    } @else {
-    <ng-container>
-      <mat-icon>add</mat-icon>
-      <span>Crear Categoría</span>
-    </ng-container>
-    }
+    <mat-spinner diameter="20" *ngIf="loading()"></mat-spinner>
+    <mat-icon *ngIf="!loading()">add</mat-icon>
+    {{ loading() ? "Creando..." : "Crear Categoría" }}
   </button>
 </mat-dialog-actions>

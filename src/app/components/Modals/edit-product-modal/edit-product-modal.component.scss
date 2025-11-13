@@ -24,7 +24,11 @@
 
   .close-button {
     mat-icon {
-      color: #666;
+      color: #b3b3b3;
+
+      &:hover {
+        color: #b3b3b3;
+      }
     }
   }
 }
