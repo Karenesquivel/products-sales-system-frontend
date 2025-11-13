@@ -43,11 +43,6 @@
       [opened]="getSidenavOpened()"
       class="sidenav"
     >
-      <div class="sidenav-header">
-        <mat-icon class="logo-icon">storefront</mat-icon>
-        <h2>Menu</h2>
-      </div>
-
       <mat-nav-list>
         @for (item of menuItems; track item.route) {
         <a
