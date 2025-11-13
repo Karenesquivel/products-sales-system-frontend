@@ -24,6 +24,29 @@ export interface Sale {
   modificationDate: string | null;
 }
 
+export interface CreateSaleItemRequest {
+  productId: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+}
+
+export interface CreateSaleRequest {
+  userId: string;
+  saleDate: string;
+  total: number;
+  remarks: string;
+  saleItems: CreateSaleItemRequest[];
+}
+
+export interface CreateSaleResponse {
+  id: string;
+  userId: string;
+  saleDate: string;
+  total: number;
+  remarks: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -35,6 +58,12 @@ export class SaleService {
   getSales(): Observable<Sale[]> {
     return this.http
       .get<Sale[]>(`${this.apiUrl}/sales`)
+      .pipe(catchError(this.handleError));
+  }
+
+  createSale(request: CreateSaleRequest): Observable<CreateSaleResponse> {
+    return this.http
+      .post<CreateSaleResponse>(`${this.apiUrl}/sales`, request)
       .pipe(catchError(this.handleError));
   }
 

@@ -11,6 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Sale, SaleService } from '../../services/sale.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { CreateSaleModalComponent } from '../create-sale-modal/create-sale-modal.component';
 
 @Component({
   selector: 'app-sales',
@@ -90,6 +91,21 @@ export class SalesComponent implements OnInit {
       style: 'currency',
       currency: 'COP',
     }).format(amount);
+  }
+
+  openCreateModal(): void {
+    const dialogRef = this.dialog.open(CreateSaleModalComponent, {
+      width: '800px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loadSales();
+      }
+    });
   }
 
   deleteSale(sale: Sale): void {

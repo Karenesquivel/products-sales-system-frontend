@@ -28,7 +28,7 @@
           <button
             mat-raised-button
             class="create-button"
-            [routerLink]="['/dashboard']"
+            (click)="openCreateModal()"
           >
             <mat-icon>add</mat-icon>
             <span>Nueva Venta</span>

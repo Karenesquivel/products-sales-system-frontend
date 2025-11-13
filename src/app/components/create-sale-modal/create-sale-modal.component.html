@@ -1,0 +1,195 @@
+<div class="modal-header">
+  <h2 mat-dialog-title>
+    <mat-icon>add_shopping_cart</mat-icon>
+    Nueva Venta
+  </h2>
+  <button
+    mat-icon-button
+    class="close-button"
+    (click)="onCancel()"
+    type="button"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  <div class="sale-form-container">
+    <!-- Add Item Section -->
+    <div class="add-item-section">
+      <h3 class="section-title">
+        <mat-icon>shopping_basket</mat-icon>
+        Agregar Productos
+      </h3>
+
+      <form [formGroup]="itemForm" class="item-form">
+        <div class="form-row">
+          <!-- Product Select -->
+          <mat-form-field appearance="outline" class="product-select">
+            <mat-label>Producto</mat-label>
+            <mat-select
+              formControlName="productId"
+              placeholder="Selecciona un producto"
+            >
+              @for (product of products(); track product.id) {
+              <mat-option [value]="product.id">
+                {{ product.name }} - {{ formatCurrency(product.price) }} (Stock:
+                {{ product.stock }})
+              </mat-option>
+              }
+            </mat-select>
+            <mat-icon matPrefix>inventory_2</mat-icon>
+            @if (itemForm.get('productId')?.invalid &&
+            itemForm.get('productId')?.touched) {
+            <mat-error>{{ getProductErrorMessage() }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Quantity Input -->
+          <mat-form-field appearance="outline" class="quantity-input">
+            <mat-label>Cantidad</mat-label>
+            <input
+              matInput
+              formControlName="quantity"
+              type="number"
+              min="1"
+              placeholder="1"
+            />
+            <mat-icon matPrefix>format_list_numbered</mat-icon>
+            @if (itemForm.get('quantity')?.invalid &&
+            itemForm.get('quantity')?.touched) {
+            <mat-error>{{ getQuantityErrorMessage() }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Add Button -->
+          <button
+            mat-raised-button
+            color="primary"
+            type="button"
+            (click)="addItem()"
+            class="add-item-button"
+            [disabled]="!selectedProduct()"
+          >
+            <mat-icon>add</mat-icon>
+            <span>Agregar</span>
+          </button>
+        </div>
+
+        <!-- Selected Product Info -->
+        @if (selectedProduct()) {
+        <div class="product-info">
+          <mat-icon>info</mat-icon>
+          <div>
+            <p>
+              <strong>Precio:</strong>
+              {{ formatCurrency(selectedProduct()!.price) }}
+            </p>
+            <p>
+              <strong>Stock disponible:</strong>
+              {{ selectedProduct()!.stock }} unidades
+            </p>
+          </div>
+        </div>
+        }
+      </form>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Sale Items List -->
+    <div class="sale-items-section">
+      <h3 class="section-title">
+        <mat-icon>receipt</mat-icon>
+        Productos en la Venta ({{ saleItems().length }})
+      </h3>
+
+      @if (saleItems().length === 0) {
+      <div class="empty-items">
+        <mat-icon>shopping_cart</mat-icon>
+        <p>No hay productos agregados</p>
+      </div>
+      } @else {
+      <mat-list class="items-list">
+        @for (item of saleItems(); track item.productId; let i = $index) {
+        <mat-list-item class="sale-item">
+          <div class="item-content">
+            <div class="item-info">
+              <span class="item-name">{{ item.productName }}</span>
+              <span class="item-details">
+                {{ item.quantity }} x {{ formatCurrency(item.unitPrice) }}
+              </span>
+            </div>
+            <div class="item-actions">
+              <span class="item-subtotal">{{
+                formatCurrency(item.subtotal)
+              }}</span>
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="removeItem(i)"
+                matTooltip="Eliminar"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+        }
+      </mat-list>
+
+      <!-- Total Section -->
+      <div class="total-section">
+        <span class="total-label">Total:</span>
+        <span class="total-amount">{{ formatCurrency(calculateTotal()) }}</span>
+      </div>
+      }
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Remarks Section -->
+    <form [formGroup]="saleForm" class="remarks-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Observaciones</mat-label>
+        <textarea
+          matInput
+          formControlName="remarks"
+          placeholder="Ingresa observaciones opcionales..."
+          rows="3"
+          maxlength="500"
+        ></textarea>
+        <mat-icon matPrefix>comment</mat-icon>
+        <mat-hint align="end"
+          >{{ saleForm.get("remarks")?.value?.length || 0 }}/500</mat-hint
+        >
+      </mat-form-field>
+    </form>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="loading()">
+    Cancelar
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    (click)="onSubmit()"
+    [disabled]="loading() || saleItems().length === 0"
+  >
+    @if (loading()) {
+    <ng-container>
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Creando...</span>
+    </ng-container>
+    } @else {
+    <ng-container>
+      <mat-icon>check</mat-icon>
+      <span>Crear Venta</span>
+    </ng-container>
+    }
+  </button>
+</mat-dialog-actions>
