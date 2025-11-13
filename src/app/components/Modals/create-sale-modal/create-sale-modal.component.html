@@ -160,7 +160,6 @@
           rows="3"
           maxlength="500"
         ></textarea>
-        <mat-icon matPrefix>comment</mat-icon>
         <mat-hint align="end"
           >{{ saleForm.get("remarks")?.value?.length || 0 }}/500</mat-hint
         >
@@ -173,23 +172,28 @@
   <button mat-button type="button" (click)="onCancel()" [disabled]="loading()">
     Cancelar
   </button>
+  @if (loading()) {
   <button
-    mat-raised-button
+    mat-fab
+    extended
     color="primary"
     type="submit"
     (click)="onSubmit()"
-    [disabled]="loading() || saleItems().length === 0"
+    [disabled]="saleItems().length === 0"
   >
-    @if (loading()) {
-    <ng-container>
-      <mat-spinner diameter="20"></mat-spinner>
-      <span>Creando...</span>
-    </ng-container>
-    } @else {
-    <ng-container>
-      <mat-icon>check</mat-icon>
-      <span>Crear Venta</span>
-    </ng-container>
-    }
+    <mat-spinner diameter="20"></mat-spinner>
+    Creando...
   </button>
+  } @else {
+  <button
+    mat-fab
+    extended
+    type="submit"
+    (click)="onSubmit()"
+    [disabled]="saleItems().length === 0"
+  >
+    <mat-icon>check</mat-icon>
+    <span>Crear Venta</span>
+  </button>
+  }
 </mat-dialog-actions>

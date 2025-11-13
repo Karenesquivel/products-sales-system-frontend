@@ -12,7 +12,6 @@
     margin: 0;
     font-size: 24px;
     font-weight: 600;
-    color: #333;
 
     mat-icon {
       color: #667eea;
@@ -25,6 +24,10 @@
   .close-button {
     mat-icon {
       color: #666;
+
+      &:hover {
+        color: #b3b3b3;
+      }
     }
   }
 }
@@ -105,18 +108,16 @@ mat-dialog-content {
                 font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 0.5px;
-                color: #999;
               }
 
               .info-value {
                 font-size: 15px;
-                color: #333;
+                color: #b3b3b3;
                 font-weight: 500;
                 word-break: break-all;
 
                 &.remarks {
                   font-style: italic;
-                  color: #666;
                 }
               }
             }
@@ -133,7 +134,6 @@ mat-dialog-content {
         gap: 8px;
         font-size: 18px;
         font-weight: 600;
-        color: #333;
         margin: 0 0 16px;
 
         mat-icon {
