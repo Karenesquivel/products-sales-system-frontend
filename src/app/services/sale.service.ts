@@ -38,6 +38,12 @@ export class SaleService {
       .pipe(catchError(this.handleError));
   }
 
+  deleteSale(id: string): Observable<void> {
+    return this.http
+      .delete<void>(`${this.apiUrl}/sales/${id}`)
+      .pipe(catchError(this.handleError));
+  }
+
   private handleError(error: HttpErrorResponse): Observable<never> {
     let errorMessage = 'Error desconocido';
 
@@ -54,4 +60,3 @@ export class SaleService {
     return throwError(() => new Error(errorMessage));
   }
 }
-

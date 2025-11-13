@@ -8,7 +8,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Sale, SaleService } from '../../services/sale.service';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-sales',
@@ -23,18 +25,26 @@ import { Sale, SaleService } from '../../services/sale.service';
     MatTooltipModule,
     MatSnackBarModule,
     MatProgressSpinnerModule,
+    MatDialogModule,
   ],
   templateUrl: './sales.component.html',
   styleUrl: './sales.component.scss',
 })
 export class SalesComponent implements OnInit {
-  displayedColumns: string[] = ['saleDate', 'total', 'remarks', 'createdDate'];
+  displayedColumns: string[] = [
+    'saleDate',
+    'total',
+    'remarks',
+    'createdDate',
+    'actions',
+  ];
   dataSource = new MatTableDataSource<Sale>();
   loading = signal(false);
 
   constructor(
     private saleService: SaleService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -80,5 +90,49 @@ export class SalesComponent implements OnInit {
       style: 'currency',
       currency: 'COP',
     }).format(amount);
+  }
+
+  deleteSale(sale: Sale): void {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '450px',
+      maxWidth: '95vw',
+      data: {
+        title: 'Eliminar Venta',
+        message: `¿Estás seguro de que deseas eliminar esta venta por valor de ${this.formatCurrency(
+          sale.total
+        )}? Esta acción no se puede deshacer.`,
+        confirmText: 'Eliminar',
+        cancelText: 'Cancelar',
+        type: 'danger',
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.saleService.deleteSale(sale.id).subscribe({
+          next: () => {
+            this.snackBar.open('Venta eliminada exitosamente', 'Cerrar', {
+              duration: 3000,
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
+              panelClass: ['success-snackbar'],
+            });
+            this.loadSales();
+          },
+          error: (error) => {
+            this.snackBar.open(
+              error.message || 'Error al eliminar la venta.',
+              'Cerrar',
+              {
+                duration: 5000,
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
+                panelClass: ['error-snackbar'],
+              }
+            );
+          },
+        });
+      }
+    });
   }
 }
