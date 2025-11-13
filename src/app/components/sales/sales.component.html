@@ -1,0 +1,111 @@
+<div class="section-container">
+  <mat-card class="section-card">
+    <!-- Header -->
+    <mat-card-header>
+      <div class="header-content">
+        <div class="header-left">
+          <mat-icon class="header-icon">shopping_cart</mat-icon>
+          <div>
+            <mat-card-title>Gestión de Ventas</mat-card-title>
+            <mat-card-subtitle
+              >Historial de ventas realizadas</mat-card-subtitle
+            >
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Refresh Button -->
+          <button
+            mat-icon-button
+            class="refresh-button"
+            (click)="loadSales()"
+            matTooltip="Refrescar tabla"
+            [disabled]="loading()"
+          >
+            <mat-icon [class.spinning]="loading()">refresh</mat-icon>
+          </button>
+
+          <button
+            mat-raised-button
+            class="create-button"
+            [routerLink]="['/dashboard']"
+          >
+            <mat-icon>add</mat-icon>
+            <span>Nueva Venta</span>
+          </button>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <!-- Content -->
+    <mat-card-content>
+      <!-- Loading State -->
+      @if (loading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p>Cargando ventas...</p>
+      </div>
+      }
+
+      <!-- Empty State -->
+      @else if (dataSource.data.length === 0) {
+      <div class="empty-state">
+        <mat-icon>shopping_cart_outline</mat-icon>
+        <h3>No hay ventas</h3>
+        <p>No se han registrado ventas en el sistema</p>
+      </div>
+      }
+
+      <!-- Table -->
+      @else {
+      <div class="table-container">
+        <table
+          mat-table
+          [dataSource]="dataSource"
+          class="data-content-table sales-table"
+        >
+          <!-- Sale Date Column -->
+          <ng-container matColumnDef="saleDate">
+            <th mat-header-cell *matHeaderCellDef>Fecha de Venta</th>
+            <td mat-cell *matCellDef="let sale">
+              <div class="date-cell">
+                <mat-icon class="date-icon">event</mat-icon>
+                <span class="main-text">{{ formatDate(sale.saleDate) }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Total Column -->
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef>Total</th>
+            <td mat-cell *matCellDef="let sale">
+              <span class="amount-badge">{{ formatCurrency(sale.total) }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Remarks Column -->
+          <ng-container matColumnDef="remarks">
+            <th mat-header-cell *matHeaderCellDef>Observaciones</th>
+            <td mat-cell *matCellDef="let sale">
+              <span class="remarks-text text-ellipsis">{{
+                sale.remarks || "Sin observaciones"
+              }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Created Date Column -->
+          <ng-container matColumnDef="createdDate">
+            <th mat-header-cell *matHeaderCellDef>Fecha de Registro</th>
+            <td mat-cell *matCellDef="let sale">
+              <span>{{ formatDate(sale.createdDate) }}</span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

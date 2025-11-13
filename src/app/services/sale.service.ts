@@ -1,0 +1,57 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, throwError } from 'rxjs';
+import { environment } from '../../environments/environment';
+
+export interface SaleItem {
+  id: string;
+  saleId: string;
+  productId: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+}
+
+export interface Sale {
+  id: string;
+  userId: string;
+  saleDate: string;
+  total: number;
+  remarks: string;
+  user: any | null;
+  saleItems: SaleItem[];
+  createdDate: string;
+  modificationDate: string | null;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class SaleService {
+  private apiUrl = environment.apiUrl;
+
+  constructor(private http: HttpClient) {}
+
+  getSales(): Observable<Sale[]> {
+    return this.http
+      .get<Sale[]>(`${this.apiUrl}/sales`)
+      .pipe(catchError(this.handleError));
+  }
+
+  private handleError(error: HttpErrorResponse): Observable<never> {
+    let errorMessage = 'Error desconocido';
+
+    if (error.error instanceof ErrorEvent) {
+      errorMessage = `Error: ${error.error.message}`;
+    } else {
+      errorMessage =
+        error.error?.message ||
+        error.error?.title ||
+        `Error ${error.status}: ${error.statusText}`;
+    }
+
+    console.error('Error en ventas:', errorMessage);
+    return throwError(() => new Error(errorMessage));
+  }
+}
+

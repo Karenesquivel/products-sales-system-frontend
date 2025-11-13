@@ -1,0 +1,47 @@
+.table-container {
+  .sales-table {
+    .date-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .date-icon {
+        color: #667eea;
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .amount-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .remarks-text {
+      font-style: italic;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 960px) {
+  .table-container {
+    .sales-table {
+      .amount-badge {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+
+      .remarks-text {
+        max-width: 200px;
+        font-size: 13px;
+      }
+    }
+  }
+}

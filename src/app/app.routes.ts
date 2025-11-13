@@ -6,6 +6,7 @@ import { RegisterUserComponent } from './components/register-user/register-user.
 import { CategoriesComponent } from './components/categories/categories.component';
 import { ProductsComponent } from './components/products/products.component';
 import { UsersComponent } from './components/users/users.component';
+import { SalesComponent } from './components/sales/sales.component';
 
 export const routes: Routes = [
   {
@@ -33,6 +34,10 @@ export const routes: Routes = [
       {
         path: 'users',
         component: UsersComponent,
+      },
+      {
+        path: 'sales',
+        component: SalesComponent,
       },
     ],
   },
