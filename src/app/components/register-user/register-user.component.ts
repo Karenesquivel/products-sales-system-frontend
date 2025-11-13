@@ -110,12 +110,12 @@ export class RegisterUserComponent {
             'Cerrar',
             {
               duration: 4000,
-              horizontalPosition: 'end',
-              verticalPosition: 'top',
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
               panelClass: ['success-snackbar'],
             }
           );
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/dashboard/users']);
           this.registerForm.reset({ role: 'Usuario' });
         },
         error: (error) => {
@@ -125,8 +125,8 @@ export class RegisterUserComponent {
             'Cerrar',
             {
               duration: 5000,
-              horizontalPosition: 'end',
-              verticalPosition: 'top',
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
               panelClass: ['error-snackbar'],
             }
           );

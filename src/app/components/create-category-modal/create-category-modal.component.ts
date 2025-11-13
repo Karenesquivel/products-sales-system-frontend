@@ -61,8 +61,8 @@ export class CreateCategoryModalComponent {
             'Cerrar',
             {
               duration: 4000,
-              horizontalPosition: 'end',
-              verticalPosition: 'top',
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
               panelClass: ['success-snackbar'],
             }
           );
@@ -75,8 +75,8 @@ export class CreateCategoryModalComponent {
             'Cerrar',
             {
               duration: 5000,
-              horizontalPosition: 'end',
-              verticalPosition: 'top',
+              horizontalPosition: 'center',
+              verticalPosition: 'bottom',
               panelClass: ['error-snackbar'],
             }
           );

@@ -65,8 +65,8 @@ export class CategoriesComponent implements OnInit {
           'Cerrar',
           {
             duration: 4000,
-            horizontalPosition: 'end',
-            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            verticalPosition: 'bottom',
             panelClass: ['error-snackbar'],
           }
         );
@@ -127,8 +127,8 @@ export class CategoriesComponent implements OnInit {
               'Cerrar',
               {
                 duration: 4000,
-                horizontalPosition: 'end',
-                verticalPosition: 'top',
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
                 panelClass: ['success-snackbar'],
               }
             );
@@ -140,8 +140,8 @@ export class CategoriesComponent implements OnInit {
               'Cerrar',
               {
                 duration: 4000,
-                horizontalPosition: 'end',
-                verticalPosition: 'top',
+                horizontalPosition: 'center',
+                verticalPosition: 'bottom',
                 panelClass: ['error-snackbar'],
               }
             );
