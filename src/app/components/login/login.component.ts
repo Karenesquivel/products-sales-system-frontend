@@ -72,8 +72,8 @@ export class LoginComponent {
         next: (response) => {
           this.snackBar.open('¡Inicio de sesión exitoso!', 'Cerrar', {
             duration: 3000,
-            horizontalPosition: 'end',
-            verticalPosition: 'top',
+            horizontalPosition: 'center',
+            verticalPosition: 'bottom',
             panelClass: ['success-snackbar'],
           });
           this.loading.set(false);

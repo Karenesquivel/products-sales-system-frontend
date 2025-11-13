@@ -1,5 +1,20 @@
-/* Importar tema precompilado de Angular Material */
-@import "@angular/material/prebuilt-themes/purple-green.css";
+@use "@angular/material" as mat;
+
+html {
+  color-scheme: dark light;
+  @include mat.theme(
+    (
+      color: mat.$violet-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
 
 // Reset and base styles
 * {
@@ -14,42 +29,6 @@ body {
   margin: 0;
   padding: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
-body {
-  background-color: #f5f5f5;
-}
-
-// Custom Material theme colors
-$primary: #673ab7;
-$accent: #ff4081;
-$warn: #f44336;
-
-// Snackbar styles
-.success-snackbar {
-  background-color: #4caf50 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
-}
-
-.error-snackbar {
-  background-color: #f44336 !important;
-  color: white !important;
-
-  .mat-mdc-snack-bar-label {
-    color: white !important;
-  }
-
-  .mat-mdc-button {
-    color: white !important;
-  }
 }
 
 // Scrollbar styles

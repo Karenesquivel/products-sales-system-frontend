@@ -58,19 +58,23 @@
 
         <button
           mat-raised-button
-          color="primary"
           type="submit"
           class="full-width login-button"
           [disabled]="loading()"
+          *ngIf="!loading()"
         >
-          @if (loading()) {
-          <ng-container>
-            <mat-icon class="spinning">refresh</mat-icon>
-            <span>Iniciando sesión...</span>
-          </ng-container>
-          } @else {
-          <span>Iniciar Sesión</span>
-          }
+          Iniciar Sesión
+        </button>
+
+        <button
+          mat-fab
+          extended
+          *ngIf="loading()"
+          [disabled]="loading()"
+          class="full-width login-button"
+        >
+          <mat-icon class="spinning">refresh</mat-icon>
+          Iniciando sesión...
         </button>
 
         <div class="demo-credentials">

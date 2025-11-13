@@ -26,11 +26,12 @@
 
   .user-button {
     margin-left: 8px;
+    padding: 0.125rem;
   }
 
   .user-avatar {
-    width: 36px;
-    height: 36px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.2);
     display: flex;
