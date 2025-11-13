@@ -9,9 +9,9 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Category, CategoryService } from '../../services/category.service';
-import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
-import { EditCategoryModalComponent } from '../edit-category-modal/edit-category-modal.component';
-import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { CreateCategoryModalComponent } from '../Modals/create-category-modal/create-category-modal.component';
+import { EditCategoryModalComponent } from '../Modals/edit-category-modal/edit-category-modal.component';
+import { ConfirmDialogComponent } from '../Modals/confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-categories',

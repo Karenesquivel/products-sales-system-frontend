@@ -14,8 +14,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
-import { ProductService } from '../../services/product.service';
-import { Category, CategoryService } from '../../services/category.service';
+import { ProductService } from '../../../services/product.service';
+import { Category, CategoryService } from '../../../services/category.service';
 
 @Component({
   selector: 'app-create-product-modal',

@@ -19,9 +19,9 @@ import {
   DashboardService,
   DashboardStats,
 } from '../../services/dashboard.service';
-import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
-import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
-import { CreateSaleModalComponent } from '../create-sale-modal/create-sale-modal.component';
+import { CreateCategoryModalComponent } from '../Modals/create-category-modal/create-category-modal.component';
+import { CreateProductModalComponent } from '../Modals/create-product-modal/create-product-modal.component';
+import { CreateSaleModalComponent } from '../Modals/create-sale-modal/create-sale-modal.component';
 
 interface MenuItem {
   icon: string;

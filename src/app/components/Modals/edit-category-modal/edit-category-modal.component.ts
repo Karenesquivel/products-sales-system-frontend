@@ -18,7 +18,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { Category, CategoryService } from '../../services/category.service';
+import { Category, CategoryService } from '../../../services/category.service';
 
 @Component({
   selector: 'app-edit-category-modal',

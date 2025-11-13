@@ -10,9 +10,9 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Sale, SaleService } from '../../services/sale.service';
-import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
-import { CreateSaleModalComponent } from '../create-sale-modal/create-sale-modal.component';
-import { SaleDetailModalComponent } from '../sale-detail-modal/sale-detail-modal.component';
+import { ConfirmDialogComponent } from '../Modals/confirm-dialog/confirm-dialog.component';
+import { CreateSaleModalComponent } from '../Modals/create-sale-modal/create-sale-modal.component';
+import { SaleDetailModalComponent } from '../Modals/sale-detail-modal/sale-detail-modal.component';
 
 @Component({
   selector: 'app-sales',

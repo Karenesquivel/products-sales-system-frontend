@@ -6,10 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import {
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,9 +20,9 @@ import {
   SaleService,
   CreateSaleRequest,
   CreateSaleItemRequest,
-} from '../../services/sale.service';
-import { Product, ProductService } from '../../services/product.service';
-import { AuthService } from '../../services/auth.service';
+} from '../../../services/sale.service';
+import { Product, ProductService } from '../../../services/product.service';
+import { AuthService } from '../../../services/auth.service';
 
 interface SaleItemDisplay extends CreateSaleItemRequest {
   productName: string;

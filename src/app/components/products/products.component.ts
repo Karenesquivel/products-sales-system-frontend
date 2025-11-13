@@ -14,9 +14,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Product, ProductService } from '../../services/product.service';
 import { Category, CategoryService } from '../../services/category.service';
-import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
-import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
-import { EditProductModalComponent } from '../edit-product-modal/edit-product-modal.component';
+import { ConfirmDialogComponent } from '../Modals/confirm-dialog/confirm-dialog.component';
+import { CreateProductModalComponent } from '../Modals/create-product-modal/create-product-modal.component';
+import { EditProductModalComponent } from '../Modals/edit-product-modal/edit-product-modal.component';
 
 @Component({
   selector: 'app-products',

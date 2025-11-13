@@ -11,8 +11,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatListModule } from '@angular/material/list';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
-import { Sale, SaleService } from '../../services/sale.service';
-import { Product, ProductService } from '../../services/product.service';
+import { Sale, SaleService } from '../../../services/sale.service';
+import { Product, ProductService } from '../../../services/product.service';
 
 @Component({
   selector: 'app-sale-detail-modal',

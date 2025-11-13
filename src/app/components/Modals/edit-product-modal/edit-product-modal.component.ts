@@ -19,8 +19,8 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { Product, ProductService } from '../../services/product.service';
-import { Category, CategoryService } from '../../services/category.service';
+import { Product, ProductService } from '../../../services/product.service';
+import { Category, CategoryService } from '../../../services/category.service';
 
 @Component({
   selector: 'app-edit-product-modal',

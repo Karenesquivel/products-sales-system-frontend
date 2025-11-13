@@ -13,7 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { CategoryService } from '../../services/category.service';
+import { CategoryService } from '../../../services/category.service';
 
 @Component({
   selector: 'app-create-category-modal',
