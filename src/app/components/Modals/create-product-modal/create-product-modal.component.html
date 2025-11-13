@@ -65,7 +65,6 @@
           min="0"
           placeholder="1200.00"
         />
-        <span matTextPrefix>$&nbsp;</span>
         <mat-icon matPrefix>attach_money</mat-icon>
         @if (productForm.get('price')?.invalid &&
         productForm.get('price')?.touched) {
@@ -160,23 +159,27 @@
   <button mat-button type="button" (click)="onCancel()" [disabled]="loading()">
     Cancelar
   </button>
+  @if (loading()) {
   <button
-    mat-raised-button
-    color="primary"
+    mat-fab
+    extended
     type="submit"
     (click)="onSubmit()"
-    [disabled]="loading() || productForm.invalid"
+    [disabled]="productForm.invalid"
   >
-    @if (loading()) {
-    <ng-container>
-      <mat-spinner diameter="20"></mat-spinner>
-      <span>Creando...</span>
-    </ng-container>
-    } @else {
-    <ng-container>
-      <mat-icon>add</mat-icon>
-      <span>Crear Producto</span>
-    </ng-container>
-    }
+    <mat-spinner diameter="20"></mat-spinner>
+    Creando...
   </button>
+  } @else {
+  <button
+    mat-fab
+    extended
+    type="submit"
+    (click)="onSubmit()"
+    [disabled]="productForm.invalid"
+  >
+    <mat-icon>add</mat-icon>
+    Crear Producto
+  </button>
+  }
 </mat-dialog-actions>
