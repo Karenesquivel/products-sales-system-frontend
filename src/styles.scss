@@ -154,7 +154,8 @@ body {
         var(--mat-sys-surface-container-low)
       );
 
-      .loading-container {
+      .loading-container,
+      .error-container {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -163,9 +164,21 @@ body {
         gap: 20px;
 
         p {
-          color: #666;
           font-size: 16px;
           margin: 0;
+        }
+
+        mat-icon {
+          font-size: 64px;
+          width: 64px;
+          height: 64px;
+          color: #999;
+        }
+
+        .error-container {
+          mat-icon {
+            color: #f44336;
+          }
         }
       }
 
@@ -176,7 +189,6 @@ body {
         justify-content: center;
         padding: 60px 20px;
         text-align: center;
-        color: #999;
 
         mat-icon {
           font-size: 80px;
@@ -189,13 +201,11 @@ body {
         h3 {
           font-size: 24px;
           margin: 0 0 8px;
-          color: #666;
         }
 
         p {
           font-size: 16px;
           margin: 0;
-          color: #999;
         }
       }
 
