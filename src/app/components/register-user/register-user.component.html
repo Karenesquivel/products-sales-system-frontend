@@ -132,7 +132,6 @@
             mat-raised-button
             type="button"
             (click)="cancel()"
-            class="cancel-button"
             [disabled]="loading()"
           >
             <mat-icon>close</mat-icon>
@@ -140,23 +139,15 @@
           </button>
 
           <button
-            mat-raised-button
+            mat-fab
             color="primary"
             type="submit"
             class="submit-button"
             [disabled]="loading()"
           >
-            @if (loading()) {
-            <ng-container>
-              <mat-spinner diameter="20"></mat-spinner>
-              <span>Creando...</span>
-            </ng-container>
-            } @else {
-            <ng-container>
-              <mat-icon>person_add</mat-icon>
-              <span>Crear Usuario</span>
-            </ng-container>
-            }
+            <mat-spinner diameter="20" *ngIf="loading()"></mat-spinner>
+            <mat-icon *ngIf="!loading()">person_add</mat-icon>
+            {{ loading() ? "Creando..." : "Crear Usuario" }}
           </button>
         </div>
 
