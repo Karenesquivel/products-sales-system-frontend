@@ -41,28 +41,6 @@ La aplicación estará disponible en `http://localhost:4200/`
 - **Email**: `admin1@example.com`
 - **Password**: `Admin123!`
 
-## 📁 Estructura del Proyecto
-
-```
-src/
-├── app/
-│   ├── components/
-│   │   ├── login/              # Componente de inicio de sesión
-│   │   └── dashboard/          # Panel principal con navegación
-│   ├── guards/
-│   │   └── auth.guard.ts       # Guard para proteger rutas
-│   ├── interceptors/
-│   │   └── auth.interceptor.ts # Interceptor para tokens JWT
-│   ├── services/
-│   │   └── auth.service.ts     # Servicio de autenticación
-│   ├── app.config.ts
-│   └── app.routes.ts
-├── environments/
-│   ├── environment.ts          # Variables de entorno (desarrollo)
-│   └── environment.prod.ts     # Variables de entorno (producción)
-└── styles.scss                 # Estilos globales
-```
-
 ## 🔧 Configuración
 
 ### Variables de Entorno
