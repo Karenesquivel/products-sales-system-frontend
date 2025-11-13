@@ -1,4 +1,4 @@
-import { Component, signal, computed, ViewChild } from '@angular/core';
+import { Component, signal, computed, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
@@ -12,8 +12,13 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { AuthService } from '../../services/auth.service';
+import {
+  DashboardService,
+  DashboardStats,
+} from '../../services/dashboard.service';
 import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
 import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
 
@@ -40,17 +45,22 @@ interface MenuItem {
     MatCardModule,
     MatTooltipModule,
     MatDialogModule,
+    MatProgressSpinnerModule,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
   @ViewChild('drawer') drawer!: MatSidenav;
 
   isMobile = signal(false);
   isTablet = signal(false);
   hasChildRoute = signal(false);
   user = computed(() => this.authService.user());
+
+  // Dashboard stats
+  stats = signal<DashboardStats | null>(null);
+  loadingStats = signal(false);
 
   menuItems: MenuItem[] = [
     { icon: 'dashboard', label: 'Panel Principal', route: '/dashboard' },
@@ -70,7 +80,8 @@ export class DashboardComponent {
     public authService: AuthService,
     private router: Router,
     private breakpointObserver: BreakpointObserver,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private dashboardService: DashboardService
   ) {
     // Observe screen size changes
     this.breakpointObserver
@@ -89,6 +100,31 @@ export class DashboardComponent {
 
     // Initial check
     this.updateChildRouteStatus();
+  }
+
+  ngOnInit(): void {
+    this.loadDashboardStats();
+  }
+
+  loadDashboardStats(): void {
+    this.loadingStats.set(true);
+    this.dashboardService.getDashboardStats().subscribe({
+      next: (data) => {
+        this.stats.set(data);
+        this.loadingStats.set(false);
+      },
+      error: (error) => {
+        console.error('Error al cargar estadísticas:', error);
+        this.loadingStats.set(false);
+        // Set default values on error
+        this.stats.set({
+          totalCategories: 0,
+          totalProducts: 0,
+          totalSales: 0,
+          totalUsers: 0,
+        });
+      },
+    });
   }
 
   private updateChildRouteStatus(): void {

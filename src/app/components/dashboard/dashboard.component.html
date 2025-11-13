@@ -83,6 +83,42 @@
 
         <!-- Stats Cards -->
         <div class="stats-grid">
+          <!-- Loading State -->
+          @if (loadingStats()) {
+          <mat-card class="stat-card loading">
+            <mat-card-content>
+              <div class="stat-loading">
+                <mat-spinner diameter="40"></mat-spinner>
+                <span>Cargando...</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <mat-card class="stat-card loading">
+            <mat-card-content>
+              <div class="stat-loading">
+                <mat-spinner diameter="40"></mat-spinner>
+                <span>Cargando...</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <mat-card class="stat-card loading">
+            <mat-card-content>
+              <div class="stat-loading">
+                <mat-spinner diameter="40"></mat-spinner>
+                <span>Cargando...</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <mat-card class="stat-card loading">
+            <mat-card-content>
+              <div class="stat-loading">
+                <mat-spinner diameter="40"></mat-spinner>
+                <span>Cargando...</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          } @else {
+          <!-- Products Card -->
           <mat-card class="stat-card">
             <mat-card-content>
               <div class="stat-content">
@@ -90,13 +126,33 @@
                   <mat-icon>inventory_2</mat-icon>
                 </div>
                 <div class="stat-info">
-                  <div class="stat-value">245</div>
+                  <div class="stat-value">
+                    {{ stats()?.totalProducts || 0 }}
+                  </div>
                   <div class="stat-label">Productos</div>
                 </div>
               </div>
             </mat-card-content>
           </mat-card>
 
+          <!-- Categories Card -->
+          <mat-card class="stat-card">
+            <mat-card-content>
+              <div class="stat-content">
+                <div class="stat-icon categories">
+                  <mat-icon>category</mat-icon>
+                </div>
+                <div class="stat-info">
+                  <div class="stat-value">
+                    {{ stats()?.totalCategories || 0 }}
+                  </div>
+                  <div class="stat-label">Categorías</div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Sales Card -->
           <mat-card class="stat-card">
             <mat-card-content>
               <div class="stat-content">
@@ -104,26 +160,30 @@
                   <mat-icon>shopping_cart</mat-icon>
                 </div>
                 <div class="stat-info">
-                  <div class="stat-value">1,543</div>
+                  <div class="stat-value">
+                    {{ stats()?.totalSales || 0 }}
+                  </div>
                   <div class="stat-label">Ventas</div>
                 </div>
               </div>
             </mat-card-content>
           </mat-card>
 
+          <!-- Users Card -->
           <mat-card class="stat-card">
             <mat-card-content>
               <div class="stat-content">
-                <div class="stat-icon customers">
+                <div class="stat-icon users">
                   <mat-icon>people</mat-icon>
                 </div>
                 <div class="stat-info">
-                  <div class="stat-value">892</div>
-                  <div class="stat-label">Clientes</div>
+                  <div class="stat-value">{{ stats()?.totalUsers || 0 }}</div>
+                  <div class="stat-label">Usuarios</div>
                 </div>
               </div>
             </mat-card-content>
           </mat-card>
+          }
         </div>
 
         <!-- Quick Actions -->
@@ -135,14 +195,13 @@
             <div class="actions-grid">
               <button
                 mat-raised-button
-                color="primary"
                 class="action-button"
                 (click)="openCreateProductModal()"
               >
                 <mat-icon>add_shopping_cart</mat-icon>
                 <span>Nuevo Producto</span>
               </button>
-              <button mat-raised-button color="accent" class="action-button">
+              <button mat-raised-button class="action-button">
                 <mat-icon>point_of_sale</mat-icon>
                 <span>Nueva Venta</span>
               </button>
