@@ -22,6 +22,15 @@
           >
             <mat-icon [class.spinning]="loading()">refresh</mat-icon>
           </button>
+
+          <button
+            mat-raised-button
+            class="create-button"
+            [routerLink]="['/register-user']"
+          >
+            <mat-icon>person_add</mat-icon>
+            <span>Nuevo Usuario</span>
+          </button>
         </div>
       </div>
     </mat-card-header>
