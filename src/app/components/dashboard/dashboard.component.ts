@@ -21,6 +21,7 @@ import {
 } from '../../services/dashboard.service';
 import { CreateCategoryModalComponent } from '../create-category-modal/create-category-modal.component';
 import { CreateProductModalComponent } from '../create-product-modal/create-product-modal.component';
+import { CreateSaleModalComponent } from '../create-sale-modal/create-sale-modal.component';
 
 interface MenuItem {
   icon: string;
@@ -182,7 +183,7 @@ export class DashboardComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        console.log('Categoría creada:', result);
+        this.router.navigate(['/dashboard/categories']);
       }
     });
   }
@@ -197,7 +198,22 @@ export class DashboardComponent implements OnInit {
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result) {
-        console.log('Producto creado:', result);
+        this.router.navigate(['/dashboard/products']);
+      }
+    });
+  }
+
+  openCreateSaleModal(): void {
+    const dialogRef = this.dialog.open(CreateSaleModalComponent, {
+      width: '800px',
+      maxWidth: '95vw',
+      disableClose: false,
+      autoFocus: true,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.router.navigate(['/dashboard/sales']);
       }
     });
   }

@@ -201,7 +201,11 @@
                 <mat-icon>add_shopping_cart</mat-icon>
                 <span>Nuevo Producto</span>
               </button>
-              <button mat-raised-button class="action-button">
+              <button
+                mat-raised-button
+                class="action-button"
+                (click)="openCreateSaleModal()"
+              >
                 <mat-icon>point_of_sale</mat-icon>
                 <span>Nueva Venta</span>
               </button>
