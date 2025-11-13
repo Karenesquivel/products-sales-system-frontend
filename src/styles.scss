@@ -74,6 +74,10 @@ body {
   margin-bottom: 24px;
 }
 
+.cdk-overlay-dark-backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
 // estilos de las secciones
 .section-container {
   padding: 24px;
