@@ -25,7 +25,7 @@ Aplicación web moderna construida con Angular 19 y Angular Material para la ges
 
 ```bash
 # Clonar el repositorio
-git clone <repository-url>
+git clone https://github.com/Karenesquivel/products-sales-system-frontend.git
 
 # Instalar dependencias
 npm install
